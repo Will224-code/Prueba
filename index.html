@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mock-up completo · Mad's Crochet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     RESET Y BASE
+     ============================================================ */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Quicksand', sans-serif; background:#F3ECDD; color:#371E24; }
+
+  /* ============================================================
+     NAVEGACIÓN DEL MOCKUP (jumpnav)
+     ============================================================ */
+  .jumpnav {
+    position:sticky; top:0; z-index:50; background:#371E24; color:#fff;
+    padding:0.8rem 1.5rem; display:flex; gap:0.6rem; flex-wrap:wrap; font-size:0.8rem;
+  }
+  .jumpnav a { color:#F3ECDD; text-decoration:none; background:#5c3c47; padding:0.4rem 0.8rem; border-radius:5px; }
+  .jumpnav a:hover { background:#B67D96; }
+
+  /* ============================================================
+     ETIQUETA DE PANTALLA (page-label)
+     ============================================================ */
+  .page { border-bottom: 8px solid #94F9FC; }
+  .page-label {
+    background:#371E24; color:#fff; padding:0.6rem 2rem; font-size:0.85rem;
+    letter-spacing:1px; text-transform:uppercase; font-weight:600;
+  }
+
+  /* ============================================================
+     BOTÓN DE NAVEGACIÓN (navbar)
+     ============================================================ */
+  .navbar {
+    display:flex; gap:2.5rem; align-items:center;
+    background:#94F9FC; padding:1.2rem 2.5rem;
+  }
+  .navbar .logo-mini { font-family:'Pacifico', cursive; font-weight:400; font-size:1.3rem; color:#371E24; margin-right:auto; }
+  
+  /* Botones Inactivos */
+  .navbar a {
+    text-decoration:none; color:#371E24; background:#ffffff;
+    padding:0.6rem 1.4rem; border-radius:6px; font-size:0.95rem; font-weight:600;
+    transition: background 0.2s ease;
+  }
+  .navbar a:hover { background:#F3ECDD; }
+  
+  /* Botón Activo */
+  .navbar a.active { background:#5DE0E5; color:#371E24; }
+  
+  /* Navbar de administración y botón salir */
+  .navbar.admin a.exit { background:#B67D96; color:#fff; }
+  .navbar.admin a.exit:hover { background:#371E24; }
+
+  /* ============================================================
+     TÍTULO PRINCIPAL (H1)
+     ============================================================ */
+  .hero {
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    padding:3.5rem 2rem 3rem; background:linear-gradient(180deg,#5DE0E5,#94F9FC);
+  }
+  .hero .logo-placeholder {
+    width:110px; height:110px; border-radius:50%;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    color:#371E24; font-size:0.85rem; margin-bottom:1.2rem; border:3px dashed #B67D96;
+  }
+  .hero h1 { font-family:'Pacifico', cursive; font-weight:400; font-size:2.6rem; color:#371E24; margin-bottom:0.6rem; }
+  .hero p { font-size:1.05rem; color:#371E24; max-width:480px; }
+
+  /* ============================================================
+     TÍTULO DE SECCIÓN (H2)
+     ============================================================ */
+  .section { max-width:900px; margin:0 auto; padding:2rem 2rem; }
+  .section h2 {
+    font-family:'Pacifico', cursive; font-weight:400; font-size:1.5rem; color:#371E24; margin-bottom:1rem;
+    border-left:4px solid #B67D96; padding-left:0.8rem;
+  }
+  .section p.desc { color:#371E24; line-height:1.6; }
+
+  /* ============================================================
+     TEXTO PÁRRAFO
+     ============================================================ */
+  .rules { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-top:1rem; }
+  .rule-step { background:#fff; border:1px solid #94F9FC; border-radius:10px; padding:1rem; text-align:center; }
+  .rule-step .num {
+    width:28px; height:28px; border-radius:50%; background:#B67D96; color:#fff;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 0.6rem; font-weight:700; font-size:0.85rem;
+  }
+  .rule-step p { font-size:0.85rem; color:#371E24; }
+
+  /* ============================================================
+     SOCIÁLES PÚBLICO
+     ============================================================ */
+  .contact { background:#5DE0E5; padding:2rem; text-align:center; }
+  .contact h2 { border:none; padding:0; }
+  .contact .socials { display:flex; justify-content:center; gap:1rem; margin-top:1rem; }
+  .contact .socials a { background:#371E24; color:#fff; text-decoration:none; padding:0.55rem 1.2rem; border-radius:6px; font-size:0.85rem; font-weight:600; }
+
+  /* ============================================================
+     COMPONENTES UNIFICADOS DE BOTONES (GUÍA DE ESTILO)
+     ============================================================ */
+  .btn-primary { 
+    background:#371E24; color:#ffffff; padding:0.6rem 1.4rem; 
+    border-radius:6px; font-size:0.9rem; font-weight:700; 
+    display:inline-block; border:none; cursor:pointer; text-decoration:none;
+  }
+  .btn-secondary { 
+    background:#ffffff; color:#371E24; padding:0.6rem 1.4rem; 
+    border-radius:6px; font-size:0.9rem; font-weight:600; 
+    display:inline-block; border:1px solid #94F9FC; cursor:pointer; text-decoration:none;
+  }
+  .btn-danger { 
+    background:#B67D96; color:#ffffff; padding:0.6rem 1.4rem; 
+    border-radius:6px; font-size:0.9rem; font-weight:700; 
+    display:inline-block; border:none; cursor:pointer; text-decoration:none;
+  }
+
+  /* Acciones rápidas de paneles generales (No son formularios) */
+  .opcion-btn { background:#F3ECDD; padding:1rem 1.8rem; border-radius:8px; font-size:0.9rem; color:#371E24; font-weight:600; border:1px solid #94F9FC; text-decoration:none; display:inline-block; }
+
+  /* ============================================================
+     TARJETA DE PRODUCTO/PUBLICACIÓN
+     ============================================================ */
+  .listado-wrap { padding:2rem 2.5rem; }
+  .filtro { background:#94F9FC; padding:1rem; text-align:center; border-radius:8px; font-size:0.95rem; color:#371E24; margin-bottom:1.2rem; font-weight:600; }
+  .cat-label { text-align:center; color:#B67D96; font-weight:700; margin-bottom:1.2rem; }
+  .grid-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+  .card { background:#fff; border:1px solid #94F9FC; border-radius:10px; overflow:hidden; }
+  .card .thumb { height:130px; background:#F3ECDD; display:flex; align-items:center; justify-content:center; color:#371E24; font-size:0.85rem; }
+  .card .info { padding:0.8rem; }
+  .card .info .name { font-weight:600; font-size:0.9rem; color:#371E24; }
+  .card .info .price { font-size:0.9rem; color:#B67D96; margin-top:0.3rem; font-weight:700; }
+
+  /* ============================================================
+     GALERÍA DE IMÁGENES Y DETALLES
+     ============================================================ */
+  .detalle-wrap { padding:2rem 2.5rem; }
+  .detalle-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:2rem; }
+  .detalle-img { background:#94F9FC; height:220px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#371E24; font-size:0.9rem; }
+  .detalle-thumbs { background:#F3ECDD; height:70px; border-radius:8px; margin-top:1rem; display:flex; align-items:center; justify-content:center; color:#371E24; font-size:0.8rem; border:1px solid #94F9FC; }
+  .detalle-info { background:#fff; border:1px solid #94F9FC; border-radius:10px; padding:1.4rem; }
+  .detalle-info h3 { font-family:'Quicksand', sans-serif; font-weight:700; color:#371E24; font-size:1.3rem; margin-bottom:0.5rem; }
+  .detalle-info .price-tag { display:inline-block; background:#B67D96; color:#fff; padding:0.35rem 0.9rem; border-radius:6px; font-weight:700; margin:0.5rem 0; }
+  .detalle-info .price-note { font-size:0.75rem; color:#371E24; opacity:0.6; font-style:italic; margin-top:0.3rem; }
+  .detalle-info p { font-size:0.9rem; color:#371E24; margin-top:0.6rem; line-height:1.5; }
+  .vinculadas { margin-top:1.5rem; background:#F3ECDD; padding:1.2rem; border-radius:10px; }
+  .vinculadas h4 { font-family:'Quicksand', sans-serif; color:#371E24; font-size:0.95rem; margin-bottom:0.8rem; font-weight:700; }
+  .vinculadas .grid-cards { grid-template-columns:repeat(4,1fr); }
+  .vinculadas .card .thumb { height:80px; font-size:0.75rem; }
+
+  .admin-title { text-align:center; font-family:'Pacifico', cursive; font-weight:400; font-size:1.8rem; color:#371E24; padding:2rem 0 0.5rem; }
+
+  /* ============================================================
+     CAMPOS DE FORMULARIO
+     ============================================================ */
+  .login-wrap { display:flex; flex-direction:column; align-items:center; padding:3rem 2rem; }
+  .login-box { background:#fff; border:1px solid #94F9FC; border-radius:12px; padding:2rem 2.5rem; width:340px; text-align:center; }
+  .login-box .logo-placeholder { width:80px; height:80px; border-radius:50%; background:#94F9FC; margin:0 auto 1.2rem; display:flex; align-items:center; justify-content:center; color:#371E24; font-size:0.75rem; border:2px dashed #B67D96; }
+  .field { text-align:left; margin-bottom:1rem; }
+  .field label { font-size:0.85rem; color:#371E24; display:block; margin-bottom:0.3rem; font-weight:600; opacity:0.7; }
+  .field .input { background:#fff; border-radius:6px; height:36px; border:1px solid #94F9FC; }
+  .error-msg { background:#fbe1de; color:#a13a3a; font-size:0.8rem; padding:0.5rem; border-radius:6px; margin-bottom:1rem; }
+
+  /* ============================================================
+     TARJETA DE ESTADÍSTICA
+     ============================================================ */
+  .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; padding:2rem 2.5rem; }
+  .stat-card { background:#fff; border:1px solid #94F9FC; border-radius:10px; padding:1.5rem; text-align:center; }
+  .stat-card .num { font-size:1.9rem; font-weight:700; color:#B67D96; }
+  .stat-card .lbl { font-size:0.85rem; color:#371E24; margin-top:0.3rem; font-weight:600; }
+
+  /* ============================================================
+     TABLAS Y FILAS LISTADO
+     ============================================================ */
+  .opciones { display:flex; justify-content:center; gap:1rem; padding:1rem 2.5rem 1.5rem; }
+  .tabla-listado { margin:0 2.5rem 2rem; background:#fff; border:1px solid #94F9FC; border-radius:10px; }
+  .tabla-row { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.3rem; border-bottom:1px solid #F3ECDD; font-size:0.85rem; }
+  .tabla-row:last-child { border-bottom:none; }
+  .tabla-row .actions span { background:#94F9FC; padding:0.3rem 0.7rem; border-radius:5px; margin-left:0.4rem; font-size:0.75rem; font-weight:600; cursor:pointer; }
+
+  /* ============================================================
+     CAMPOS DE FORMULARIO AVANZADOS
+     ============================================================ */
+  .form-grid { display:grid; grid-template-columns:1fr 1.3fr; gap:2rem; padding:1rem 2.5rem 2rem; }
+  .form-field { margin-bottom:1.1rem; }
+  .form-field label { font-size:0.85rem; color:#371E24; display:block; margin-bottom:0.4rem; font-weight:600; }
+  .form-field .input { background:#fff; border-radius:6px; height:36px; border:1px solid #94F9FC; }
+  .form-field .textarea { background:#fff; border-radius:6px; height:100px; border:1px solid #94F9FC; }
+  .form-field .upload-box { background:#F3ECDD; border:2px dashed #B67D96; border-radius:8px; height:150px; display:flex; align-items:center; justify-content:center; color:#371E24; font-size:0.85rem; }
+  .link-search { background:#fff; border:1px solid #94F9FC; border-radius:6px; padding:0.6rem; font-size:0.8rem; color:#371E24; }
+  .link-search .chip { display:inline-block; background:#B67D96; color:#fff; padding:2px 8px; border-radius:4px; font-size:0.75rem; margin:2px; }
+  .form-actions { display:flex; gap:1rem; padding:0 2.5rem 2rem; }
+
+  /* ============================================================
+     TARJETA DE CATEGORÍA
+     ============================================================ */
+  .cat-manage { padding:1.5rem 2.5rem 2rem; }
+  .cat-add-row { display:flex; gap:1rem; align-items:flex-end; margin-bottom:1.5rem; }
+  .cat-add-row .form-field { flex:1; margin-bottom:0; }
+  .cat-list { background:#fff; border:1px solid #94F9FC; border-radius:10px; }
+  .cat-list .row { display:flex; justify-content:space-between; padding:0.8rem 1.2rem; border-bottom:1px solid #F3ECDD; font-size:0.85rem; }
+  .cat-list .row:last-child { border-bottom:none; }
+  .cat-list .row .actions span { background:#94F9FC; padding:2px 8px; border-radius:5px; margin-left:0.4rem; font-weight:600; cursor:pointer; }
+
+  /* ============================================================
+     INPUT DE BÚSQUEDA / FILTRO
+     ============================================================ */
+  .buscador-filtro { display:flex; gap:1rem; align-items:center; padding:0.9rem 1.3rem; border-bottom:1px solid #F3ECDD; background:#F3ECDD; }
+  .buscador-filtro .search-input { flex:1; background:#fff; border:1px solid #94F9FC; border-radius:6px; height:34px; display:flex; align-items:center; padding:0 0.8rem; font-size:0.8rem; color:#371E24; opacity:0.7; }
+  .buscador-filtro .filter-select { background:#fff; border:1px solid #94F9FC; border-radius:6px; height:34px; padding:0 0.8rem; display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:#371E24; min-width:150px; font-weight:600; }
+  .buscador-filtro .filter-select::after { content:"▾"; margin-left:auto; color:#B67D96; }
+  .buscador-solo { background:#F3ECDD; padding:0.8rem 1rem; font-size:0.85rem; color:#371E24; border-radius:8px; margin-bottom:1rem; font-weight:600; }
+  .cat-list .row.highlight-edit { background:#fdf8f0; align-items:center; }
+  .rename-box { display:flex; align-items:center; gap:0.6rem; font-size:0.8rem; color:#371E24; }
+  .rename-input { background:#fff; border:1px solid #B67D96; border-radius:5px; width:110px; height:24px; display:inline-block; }
+
+  /* ============================================================
+     MODAL DE CONFIRMACIÓN
+     ============================================================ */
+  .confirm-wrap { display:flex; flex-direction:column; align-items:center; text-align:center; padding:4rem 2rem; }
+  .confirm-wrap h2 { font-family:'Pacifico', cursive; font-weight:400; color:#371E24; font-size:1.6rem; margin-bottom:2rem; border:none; padding:0; }
+  .confirm-wrap p { color:#371E24; font-size:1rem; margin-bottom:1.8rem; }
+  .confirm-actions { display:flex; gap:1rem; }
+
+  .footer { text-align:center; padding:1.5rem; color:#371E24; opacity:0.6; font-size:0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="jumpnav">
+  <a href="#inicio">1. Inicio</a>
+  <a href="#pub-list">2. Publicaciones</a>
+  <a href="#pub-det">2b. Detalle Pub.</a>
+  <a href="#cat-list">3. Catálogo</a>
+  <a href="#cat-det">3b. Detalle Cat.</a>
+  <a href="#login">4. Login</a>
+  <a href="#panel">5. Panel Principal</a>
+  <a href="#gp-list">6. Gestión Publicaciones</a>
+  <a href="#gp-crear">6b. Crear Publicación</a>
+  <a href="#gp-cat">6c. Categorías (Pub)</a>
+  <a href="#gc-list">7. Gestión Catálogo</a>
+  <a href="#gc-crear">7b. Crear Catálogo</a>
+  <a href="#gc-cat">7c. Categorías (Cat)</a>
+  <a href="#pub-editar">2c. Editar Pub.</a>
+  <a href="#pub-expandir">2d. Expandir Pub.</a>
+  <a href="#pub-eliminar">2e. Eliminar Pub.</a>
+  <a href="#cat-editar">3c. Editar Cat.</a>
+  <a href="#cat-expandir">3d. Expandir Cat.</a>
+  <a href="#cat-eliminar">3e. Eliminar Cat.</a>
+  <a href="#catg-pub-editar">6d. Editar Categ. (Pub)</a>
+  <a href="#catg-pub-expandir">6e. Expandir Categ. (Pub)</a>
+  <a href="#catg-pub-eliminar">6f. Eliminar Categ. (Pub)</a>
+  <a href="#catg-cat-editar">7d. Editar Categ. (Cat)</a>
+  <a href="#catg-cat-expandir">7e. Expandir Categ. (Cat)</a>
+  <a href="#catg-cat-eliminar">7f. Eliminar Categ. (Cat)</a>
+</div>
+
+<div class="page" id="inicio">
+  <div class="page-label">Público · Inicio</div>
+  <div class="navbar">
+    <div class="logo-mini">Mad's Crochet</div>
+    <a href="#" class="active">Inicio</a><a href="#">Publicaciones</a><a href="#">Catálogo</a>
+  </div>
+  <div class="hero">
+    <div class="logo-placeholder">Logo</div>
+    <h1>Mad's Crochet</h1>
+    <p>Amigurumis, llaveros, flores y bordados hechos a mano, personalizados a tu pedido.</p>
+  </div>
+  <div class="section">
+    <h2>¿Quiénes somos?</h2>
+    <p class="desc">Nos especializamos en manualidades tejidas a mano, completamente personalizadas según lo que el cliente desee.</p>
+  </div>
+  <div class="section">
+    <h2>¿Cómo funciona un pedido?</h2>
+    <div class="rules">
+      <div class="rule-step"><div class="num">1</div><p>Indicas tu pedido</p></div>
+      <div class="rule-step"><div class="num">2</div><p>Pagas anticipo</p></div>
+      <div class="rule-step"><div class="num">3</div><p>Acordamos entrega</p></div>
+      <div class="rule-step"><div class="num">4</div><p>Recibes tu pedido</p></div>
+    </div>
+  </div>
+  <div class="contact">
+    <h2>Contáctanos</h2>
+    <div class="socials"><a href="#">Facebook</a><a href="#">Instagram</a></div>
+  </div>
+</div>
+
+<div class="page" id="pub-list">
+  <div class="page-label">Público · Publicaciones (listado)</div>
+  <div class="navbar">
+    <div class="logo-mini">Mad's Crochet</div>
+    <a href="#">Inicio</a><a href="#" class="active">Publicaciones</a><a href="#">Catálogo</a>
+  </div>
+  <div class="listado-wrap">
+    <div class="filtro">Filtro de categorías: Todos · Tejido · Limpiapipas · Bordados · Extras</div>
+    <div class="cat-label">Mostrando: Tejido</div>
+    <div class="grid-cards">
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Amigurumi personalizado</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Llavero flor</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Ramo de flores</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Amigurumi mascota</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Bordado llavero</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Caja decorativa</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pub-det">
+  <div class="page-label">Público · Publicaciones (detalle) — sin precio</div>
+  <div class="detalle-wrap">
+    <div class="btn-secondary" style="margin-bottom: 1.5rem;">← Regresar</div>
+    <div class="detalle-grid">
+      <div>
+        <div class="detalle-img">imagen principal</div>
+        <div class="detalle-thumbs">lista de fotos</div>
+      </div>
+      <div class="detalle-info">
+        <h3>Amigurumi personalizado</h3>
+        <p>Descripción del trabajo: personaje tejido a mano en estilo amigurumi, hecho por encargo según referencia del cliente.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="cat-list">
+  <div class="page-label">Público · Catálogo (listado)</div>
+  <div class="navbar">
+    <div class="logo-mini">Mad's Crochet</div>
+    <a href="#">Inicio</a><a href="#">Publicaciones</a><a href="#" class="active">Catálogo</a>
+  </div>
+  <div class="listado-wrap">
+    <div class="filtro">Filtro de categorías: Todos · Tejido · Limpiapipas · Bordados · Extras</div>
+    <div class="cat-label">Mostrando: Tejido</div>
+    <div class="grid-cards">
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Amigurumi chico</div><div class="price">$250 MXN</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Amigurumi mediano</div><div class="price">$400 MXN</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Llavero</div><div class="price">$80 MXN</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Flor tejida</div><div class="price">$60 MXN</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Bordado llavero</div><div class="price">$90 MXN</div></div></div>
+      <div class="card"><div class="thumb">foto</div><div class="info"><div class="name">Caja decorativa</div><div class="price">$180 MXN</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="cat-det">
+  <div class="page-label">Público · Catálogo (detalle) — con precio + nota + vinculadas</div>
+  <div class="detalle-wrap">
+    <div class="btn-secondary" style="margin-bottom: 1.5rem;">← Regresar</div>
+    <div class="detalle-grid">
+      <div>
+        <div class="detalle-img">imagen principal</div>
+        <div class="detalle-thumbs">lista de fotos</div>
+      </div>
+      <div class="detalle-info">
+        <h3>Amigurumi mediano</h3>
+        <div class="price-tag">$400 MXN</div>
+        <div class="price-note">El precio puede variar según los detalles del personaje o la complejidad del pedido</div>
+        <p>Amigurumi tejido a mano, tamaño mediano (~20cm), personalizable a cualquier personaje.</p>
+      </div>
+    </div>
+    <div class="vinculadas">
+      <h4>Publicaciones vinculadas (referencia visual)</h4>
+      <div class="grid-cards">
+        <div class="card"><div class="thumb">foto</div></div>
+        <div class="card"><div class="thumb">foto</div></div>
+        <div class="card"><div class="thumb">foto</div></div>
+        <div class="card"><div class="thumb">foto</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="login">
+  <div class="page-label">Admin · Login (Formulario Primario)</div>
+  <div class="login-wrap">
+    <div class="login-box">
+      <div class="logo-placeholder">Logo</div>
+      <div class="error-msg">Usuario o contraseña incorrectos</div>
+      <div class="field"><label>Usuario</label><div class="input"></div></div>
+      <div class="field"><label>Contraseña</label><div class="input"></div></div>
+      <div class="btn-primary">Aceptar</div>
+    </div>
+    <div style="margin-top:1rem; font-size:0.8rem; color:#a08d80; cursor:pointer;">↩ Regresar (vuelve a Inicio)</div>
+  </div>
+</div>
+
+<div class="page" id="panel">
+  <div class="page-label">Admin · Panel Principal</div>
+  <div class="navbar admin">
+    <a class="exit">Salir</a>
+    <a href="#">Gestión de Publicaciones</a>
+    <a href="#">Gestión de Catálogo</a>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">18</div><div class="lbl">Publicaciones activas</div></div>
+    <div class="stat-card"><div class="num">12</div><div class="lbl">Productos en catálogo</div></div>
+    <div class="stat-card"><div class="num">3</div><div class="lbl">Elementos sin categoría</div></div>
+  </div>
+</div>
+
+<div class="page" id="gp-list">
+  <div class="page-label">Admin · Gestión de Publicaciones (panel)</div>
+  <div class="navbar admin">
+    <a class="exit">Salir</a>
+    <a href="#" class="active">Gestión de Publicaciones</a>
+    <a href="#">Gestión de Catálogo</a>
+  </div>
+  <div class="admin-title">Panel de Gestión de Publicaciones</div>
+  <div class="opciones">
+    <div class="opcion-btn">＋ Crear publicación</div>
+    <div class="opcion-btn">Gestión de Categorías</div>
+  </div>
+  <div class="tabla-listado">
+    <div class="buscador-filtro">
+      <div class="search-input">🔍 Buscar por nombre...</div>
+      <div class="filter-select">Categoría: Todas</div>
+    </div>
+    <div class="tabla-row"><span>Amigurumi personalizado — Tejido</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    <div class="tabla-row"><span>Llavero flor — Tejido</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    <div class="tabla-row"><span>Bordado llavero — Bordados</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+  </div>
+</div>
+
+<div class="page" id="gp-crear">
+  <div class="page-label">Admin · Crear Publicación (Formulario Primario)</div>
+  <div class="admin-title">Crear Publicación</div>
+  <div class="form-grid">
+    <div>
+      <div class="form-field"><label>Ingrese las imágenes</label><div class="upload-box">+ subir imágenes</div></div>
+      <div class="form-field">
+        <label>Vincule su publicación a algún catálogo (opcional)</label>
+        <div class="link-search">
+          🔍 Buscar producto de catálogo...
+          <div style="margin-top:0.5rem;"><span class="chip">Amigurumi mediano ✕</span><span class="chip">Llavero ✕</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="form-field"><label>Categoría</label><div class="input"></div></div>
+      <div class="form-field"><label>Nombre</label><div class="input"></div></div>
+      <div class="form-field"><label>Descripción</label><div class="textarea"></div></div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <div class="btn-secondary">Cancelar</div>
+    <div class="btn-primary">Aceptar</div>
+  </div>
+</div>
+
+<div class="page" id="gp-cat">
+  <div class="page-label">Admin · Gestión de Categorías — Publicaciones (Formulario Primario)</div>
+  <div class="admin-title">Gestión de Categorías</div>
+  <div class="cat-manage">
+    <div class="btn-secondary" style="margin-bottom:1.5rem;">← Regresar</div>
+    <div class="cat-add-row">
+      <div class="form-field"><label>Agregar categoría</label><div class="input"></div></div>
+      <div class="btn-primary">Aceptar</div>
+    </div>
+    <div class="buscador-solo">🔍 Buscador de categoría</div>
+    <div class="cat-list">
+      <div class="row"><span>Tejido</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Limpiapipas</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Bordados</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Extras</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="gc-list">
+  <div class="page-label">Admin · Gestión de Catálogo (panel)</div>
+  <div class="navbar admin">
+    <a class="exit">Salir</a>
+    <a href="#">Gestión de Publicaciones</a>
+    <a href="#" class="active">Gestión de Catálogo</a>
+  </div>
+  <div class="admin-title">Panel de Gestión de Catálogo</div>
+  <div class="opciones">
+    <div class="opcion-btn">＋ Crear catálogo</div>
+    <div class="opcion-btn">Gestión de Categorías</div>
+  </div>
+  <div class="tabla-listado">
+    <div class="buscador-filtro">
+      <div class="search-input">🔍 Buscar por nombre...</div>
+      <div class="filter-select">Categoría: Todas</div>
+    </div>
+    <div class="tabla-row"><span>Amigurumi mediano — $400 — 4 publicaciones vinculadas</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    <div class="tabla-row"><span>Llavero — $80 — 2 publicaciones vinculadas</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    <div class="tabla-row"><span>Flor tejida — $60 — 0 publicaciones vinculadas</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+  </div>
+</div>
+
+<div class="page" id="gc-crear">
+  <div class="page-label">Admin · Crear Catálogo (Formulario Primario)</div>
+  <div class="admin-title">Crear Catálogo</div>
+  <div class="form-grid">
+    <div>
+      <div class="form-field"><label>Ingrese imágenes</label><div class="upload-box">+ subir imagen ilustrativa</div></div>
+    </div>
+    <div>
+      <div class="form-field"><label>Categoría</label><div class="input"></div></div>
+      <div class="form-field"><label>Nombre</label><div class="input"></div></div>
+      <div class="form-field"><label>Precio base</label><div class="input"></div></div>
+      <div class="form-field"><label>Descripción</label><div class="textarea"></div></div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <div class="btn-secondary">Regresar</div>
+    <div class="btn-primary">Aceptar</div>
+  </div>
+</div>
+
+<div class="page" id="gc-cat">
+  <div class="page-label">Admin · Gestión de Categorías — Catálogo (Formulario Primario)</div>
+  <div class="admin-title">Gestión de Categorías</div>
+  <div class="cat-manage">
+    <div class="btn-secondary" style="margin-bottom:1.5rem;">← Regresar</div>
+    <div class="cat-add-row">
+      <div class="form-field"><label>Agregar categoría</label><div class="input"></div></div>
+      <div class="btn-primary">Aceptar</div>
+    </div>
+    <div class="buscador-solo">🔍 Buscador de categoría</div>
+    <div class="cat-list">
+      <div class="row"><span>Tejido</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Bordados</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Limpiapipas</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+      <div class="row"><span>Extras</span><span class="actions"><span>Expandir</span><span>Editar</span><span>Eliminar</span></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EDITAR / EXPANDIR / ELIMINAR — PUBLICACIÓN (Flujos Secundarios) ===================== -->
+<div class="page" id="pub-editar">
+  <div class="page-label">Admin · Editar Publicación (Formulario Secundario)</div>
+  <div class="admin-title">Editar Publicación</div>
+  <div class="form-grid">
+    <div>
+      <div class="form-field"><label>Imágenes (editable: quitar/agregar)</label><div class="upload-box">🖼 foto 1 ✕ &nbsp; 🖼 foto 2 ✕ &nbsp; + agregar</div></div>
+      <div class="form-field">
+        <label>Vincule su publicación a algún catálogo</label>
+        <div class="link-search">
+          🔍 Buscar producto de catálogo...
+          <div style="margin-top:0.5rem;"><span class="chip">Amigurumi mediano ✕</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="form-field"><label>Categoría</label><div class="input">Tejido</div></div>
+      <div class="form-field"><label>Nombre</label><div class="input">Amigurumi personalizado</div></div>
+      <div class="form-field"><label>Descripción</label><div class="textarea">Personaje tejido a mano...</div></div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <div class="btn-secondary">Regresar</div>
+    <div class="btn-secondary">Aceptar</div>
+  </div>
+</div>
+
+<div class="page" id="pub-expandir">
+  <div class="page-label">Admin · Expandir Publicación (Formulario Secundario)</div>
+  <div class="detalle-wrap">
+    <div class="btn-secondary" style="margin-bottom: 1.5rem;">← Regresar</div>
+    <div class="detalle-grid">
+      <div>
+        <div class="detalle-img">imagen principal</div>
+        <div class="detalle-thumbs">lista de fotos</div>
+      </div>
+      <div class="detalle-info">
+        <h3>Amigurumi personalizado</h3>
+        <p>Así es exactamente como lo ve el cliente al hacer clic desde la página pública.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="pub-eliminar">
+  <div class="page-label">Admin · Eliminar Publicación (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Eliminar Publicación</h2>
+    <p>¿Está seguro de eliminar esta publicación?</p>
+    <div class="confirm-actions">
+      <div class="btn-secondary">Cancelar</div>
+      <div class="btn-danger">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EDITAR / EXPANDIR / ELIMINAR — CATÁLOGO (Flujos Secundarios) ===================== -->
+<div class="page" id="cat-editar">
+  <div class="page-label">Admin · Editar Catálogo (Formulario Secundario)</div>
+  <div class="admin-title">Editar Catálogo</div>
+  <div class="form-grid">
+    <div>
+      <div class="form-field"><label>Imágenes (editable: quitar/agregar)</label><div class="upload-box">🖼 foto 1 ✕ &nbsp; + agregar</div></div>
+    </div>
+    <div>
+      <div class="form-field"><label>Categoría</label><div class="input">Tejido</div></div>
+      <div class="form-field"><label>Nombre</label><div class="input">Amigurumi mediano</div></div>
+      <div class="form-field"><label>Precio base</label><div class="input">$400</div></div>
+      <div class="form-field"><label>Descripción</label><div class="textarea">Amigurumi tejido a mano...</div></div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <div class="btn-secondary">Regresar</div>
+    <div class="btn-secondary">Aceptar</div>
+  </div>
+</div>
+
+<div class="page" id="cat-expandir">
+  <div class="page-label">Admin · Expandir Catálogo (Formulario Secundario)</div>
+  <div class="detalle-wrap">
+    <div class="btn-secondary" style="margin-bottom: 1.5rem;">← Regresar</div>
+    <div class="detalle-grid">
+      <div>
+        <div class="detalle-img">imagen principal</div>
+        <div class="detalle-thumbs">lista de fotos</div>
+      </div>
+      <div class="detalle-info">
+        <h3>Amigurumi mediano</h3>
+        <div class="price-tag">$400 MXN</div>
+        <div class="price-note">El precio puede variar según los detalles del personaje o la complejidad del pedido</div>
+        <p>Así es exactamente como lo ve el cliente al hacer clic desde la página pública.</p>
+      </div>
+    </div>
+    <div class="vinculadas">
+      <h4>Publicaciones vinculadas</h4>
+      <div class="grid-cards">
+        <div class="card"><div class="thumb">foto</div></div>
+        <div class="card"><div class="thumb">foto</div></div>
+        <div class="card"><div class="thumb">foto</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="cat-eliminar">
+  <div class="page-label">Admin · Eliminar Catálogo (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Eliminar Catálogo</h2>
+    <p>¿Está seguro de eliminar esta sección de catálogo?</p>
+    <div class="confirm-actions">
+      <div class="btn-secondary">Cancelar</div>
+      <div class="btn-danger">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EDITAR / EXPANDIR / ELIMINAR — CATEGORÍA Publicaciones (Flujos Secundarios) ===================== -->
+<div class="page" id="catg-pub-editar">
+  <div class="page-label">Admin · Editar Categoría — Publicaciones (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Editar Categoría</h2>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Nombre de la categoría</label><div class="input">Limpiapipas</div></div>
+    <div class="confirm-actions" style="margin-top:1.5rem;">
+      <div class="btn-secondary">Regresar</div>
+      <div class="btn-secondary">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="catg-pub-expandir">
+  <div class="page-label">Admin · Expandir Categoría — Publicaciones (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Expandir Categoría</h2>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Nombre de la categoría</label><div class="input">Bordados</div></div>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Cantidad de publicaciones en esta categoría</label><div class="input">7</div></div>
+    <div class="confirm-actions" style="margin-top:1rem;">
+      <div class="btn-secondary">Regresar</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="catg-pub-eliminar">
+  <div class="page-label">Admin · Eliminar Categoría — Publicaciones (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Eliminar Categoría</h2>
+    <p>¿Está seguro de eliminar esta categoría de publicaciones?</p>
+    <div class="confirm-actions">
+      <div class="btn-secondary">Cancelar</div>
+      <div class="btn-danger">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EDITAR / EXPANDIR / ELIMINAR — CATEGORÍA Catálogo (Flujos Secundarios) ===================== -->
+<div class="page" id="catg-cat-editar">
+  <div class="page-label">Admin · Editar Categoría — Catálogo (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Editar Categoría</h2>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Nombre de la categoría</label><div class="input">Tejido</div></div>
+    <div class="confirm-actions" style="margin-top:1.5rem;">
+      <div class="btn-secondary">Regresar</div>
+      <div class="btn-secondary">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="catg-cat-expandir">
+  <div class="page-label">Admin · Expandir Categoría — Catálogo (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Expandir Categoría</h2>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Nombre de la categoría</label><div class="input">Extras</div></div>
+    <div class="form-field" style="width:340px; text-align:left;"><label>Cantidad de productos en esta categoría</label><div class="input">3</div></div>
+    <div class="confirm-actions" style="margin-top:1rem;">
+      <div class="btn-secondary">Regresar</div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="catg-cat-eliminar">
+  <div class="page-label">Admin · Eliminar Categoría — Catálogo (Formulario Secundario)</div>
+  <div class="confirm-wrap">
+    <h2>Eliminar Categoría</h2>
+    <p>¿Está seguro de eliminar esta categoría de catálogo?</p>
+    <div class="confirm-actions">
+      <div class="btn-secondary">Cancelar</div>
+      <div class="btn-danger">Aceptar</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Mock-up de estructura — colores y tipografía corregidos según la Guía de Estilo e Identidad de Marca</div>
+
+</body>
+</html>
